@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🧠 AI Quiz Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge"><span class="dot"></span> Powered by Google Gemini</div>
+    <h1>AI Quiz Generator</h1>
+    <p>Enter any topic — your quiz will be ready instantly! 🚀</p>
+  </header>
+
+  <div class="setup-panel" id="setup-panel">
+    <div class="field">
+      <label>🔑 Gemini API Key</label>
+      <input type="password" id="api-key" placeholder="AIza... (Enter your Gemini API key here)"/>
+      <div class="api-hint">
+        Get a free API key here:
+        <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>📚 Quiz Topic</label>
+      <input type="text" id="topic" placeholder="e.g. Indian History, Space Science, HTML, CSS, Cricket..."/>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>🔢 Questions</label>
+        <select id="num-q">
+          <option value="5">5 Questions</option>
+          <option value="10" selected>10 Questions</option>
+          <option value="15">15 Questions</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>⚡ Difficulty</label>
+        <select id="difficulty">
+          <option value="Easy">Easy 😊</option>
+          <option value="Medium" selected>Medium 🤔</option>
+          <option value="Hard">Hard 🔥</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>🌐 Language</label>
+      <select id="language">
+        <option value="Hindi">Hindi</option>
+        <option value="English" selected>English</option>
+        <option value="Hinglish">Hinglish (Mixed)</option>
+      </select>
+    </div>
+
+    <button class="gen-btn" id="gen-btn">
+      <span>✨</span> Generate Quiz
+    </button>
+
+    <div class="error-box" id="error-box"></div>
+  </div>
+
+  <div id="loader">
+    <div class="orbit"></div>
+    <p>Generating quiz with Gemini AI...<br/><strong id="topic-display"></strong></p>
+  </div>
+
+  <div id="quiz-area">
+    <div class="quiz-meta">
+      <div class="quiz-title" id="quiz-heading"></div>
+      <div class="progress-wrap">
+        <span id="progress-text">1 / 10</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill" style="width:10%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q-card">
+      <div class="q-number" id="q-number"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="explanation" id="explanation"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn secondary" id="restart-btn-quiz">🔄 Restart</button>
+      <button class="nav-btn primary" id="next-btn" disabled>Next →</button>
+    </div>
+  </div>
+
+  <div id="result-area">
+    <div class="result-card">
+      <div class="score-circle" id="score-circle">
+        <div class="score-inner">
+          <div class="score-num" id="score-num"></div>
+          <div class="score-label">Score</div>
+        </div>
+      </div>
+
+      <div class="result-title" id="result-title"></div>
+      <div class="result-msg" id="result-msg"></div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val c" id="stat-correct"></div>
+          <div class="stat-lbl">Correct ✅</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val w" id="stat-wrong"></div>
+          <div class="stat-lbl">Wrong ❌</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val t" id="stat-total"></div>
+          <div class="stat-lbl">Total 📝</div>
+        </div>
+      </div>
+
+      <button class="restart-btn" id="restart-btn-result">🔄 Create New Quiz</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
