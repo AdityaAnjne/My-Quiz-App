@@ -44,7 +44,7 @@ An AI-powered quiz web app that generates multiple choice questions on **any top
 
 3. **Get a free Gemini API key** from [aistudio.google.com](https://aistudio.google.com/app/apikey)
 
-4. **Enter your API key**, choose a topic, and click **Generate Quiz** 🎉
+4. **Enter your API key**, choose a topic, and click **Generate Quiz** 
 
 ---
 
